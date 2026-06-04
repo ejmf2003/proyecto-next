@@ -12,15 +12,16 @@ async function obtenerJuegos() {
 export default async function Productos() {
   try {
     const juegos = await obtenerJuegos();
-    const juegosDestacados = juegos.slice(0, 32);
-
+    const juegosDestacados = juegos.slice(0, 36);
+    
     return (
-      <div className='bg-amber-300 rounded-3xl p-8 m-2 gap-4'>
-        <div className='flex flex-col justify-center items-center gap-4'>
+      <div className='w-full'>
+        
+        <div className='flex flex-col bg-amber-300 p-4 m-2 rounded-3xl justify-center items-center gap-4'>
           <div>
             <h1 className='text-4xl font-bold mb-4'>Juegos Destacados</h1>
           </div>
-          <div className='grid gap-4 md:grid-cols-2 lg:grid-cols-4'>
+          <div className='grid gap-4 md:grid-cols-2 lg:grid-cols-6'>
             {juegosDestacados.map((juego) => (
               <div
                 key={juego.id}
@@ -33,6 +34,7 @@ export default async function Productos() {
                 />
                 <div className='text-xl font-semibold text-center'>{juego.title}</div>
                 <p className='text-gray-500 mt-2'>Plataforma: {juego.platform}</p>
+                <p className='text-gray-500 mt-2'>Estudio: {juego.developer}</p>
               </div>
             ))}
           </div>
